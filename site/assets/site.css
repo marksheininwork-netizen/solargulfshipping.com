@@ -1,0 +1,25 @@
+/* Animations recreated from the original site's motion settings (no runtime library). */
+html { scroll-behavior: smooth; }
+.js [data-reveal] {
+  opacity: 0;
+  transition: opacity .6s ease-out, transform .6s ease-out;
+  will-change: opacity, transform;
+}
+.js [data-reveal][data-reveal-load] { transition-duration: .8s; }
+.js [data-reveal].is-in { opacity: 1; transform: none !important; }
+.js [data-reveal="scaleX(0)"] { opacity: 1; transform-origin: center; }
+@keyframes sg-pulse-a { 0%,100% { transform: scale(1); opacity: .3 } 50% { transform: scale(1.2); opacity: .5 } }
+@keyframes sg-pulse-b { 0%,100% { transform: scale(1.2); opacity: .2 } 50% { transform: scale(1); opacity: .4 } }
+@keyframes sg-pulse-c { 0%,100% { transform: scale(1) } 50% { transform: scale(1.2) } }
+@keyframes sg-bounce { 0%,100% { transform: translate(-50%, 0) } 50% { transform: translate(-50%, 10px) } }
+.sg-pulse-a { animation: sg-pulse-a 8s ease-in-out infinite; }
+.sg-pulse-b { animation: sg-pulse-b 10s ease-in-out infinite; }
+.sg-pulse-c { animation: sg-pulse-c 10s ease-in-out infinite; }
+.sg-bounce { animation: sg-bounce 2s ease-in-out infinite; }
+[data-scroll]:focus-visible { outline: 2px solid #D4A853; outline-offset: 4px; border-radius: 9999px; }
+a:focus-visible, button:focus-visible { outline: 2px solid #D4A853; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1; transform: none !important; transition: none; }
+  .sg-pulse-a, .sg-pulse-b, .sg-pulse-c, .sg-bounce { animation: none; }
+}
