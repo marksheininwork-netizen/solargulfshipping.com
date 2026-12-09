@@ -24,8 +24,8 @@ There are **no footer pages** (no Privacy, Terms, Cookies or Accessibility pages
 | `19f707c9b_Screenshot2025-12-16at230046.png` | 1024×836 | Logo in hero and footer |
 | `a9834c653_Screenshot2025-12-16at230441.png` | 1024×986 | "Our Dubai Headquarters" |
 | `5799e8f79_Screenshot2025-12-16at231934.png` | 1024×846 | "Global Shipping Operations" |
-| `0c9dd724d_logo.png` | 480×480 | Favicon, app icon |
-| `og-image.png` | 1200×630 | Social preview (the original made this on the fly from `0c9dd724d_logo.png`) |
+| `0c9dd724d_logo.png` | 480×480 | Favicon, app icon (the original file is a JPEG saved with a .png name; kept as-is) |
+| `og-image.png` | 480×480 | Social preview: the exact image the original's social-preview link returns (Base44 made it on the fly from `0c9dd724d_logo.png`) |
 
 All icons on the page are inline SVGs (Lucide), copied as they were.
 
@@ -77,7 +77,7 @@ Screenshots of the original are in `docs/screenshots/` (desktop 1440 px and mobi
 ## 4. Open issues
 
 1. **Visual check needs a preview.** The page uses the original stylesheet and identical markup, so it should look the same, but it has not been seen side by side yet. A preview (for example GitHub Pages or Netlify) needs a go-ahead, because it puts a public copy of the site on a second web address.
-2. **Image capture method.** Base44's storage serves the original image files as downloads, which this environment could not save directly. The three photos and the favicon were captured pixel-for-pixel at full size from Base44's own image server and saved as PNG under their original names. They should be visually identical; if the original files are available (for example from whoever made them), dropping them into `site/images/` with the same names replaces them with no other change.
+2. **Images are the original files.** On 2026-12-09 a one-time GitHub job downloaded every image straight from Base44's storage into `site/images/`, replacing the earlier screen captures. Same names, same bytes as the live site serves.
 3. **Existing typo in the favicon image.** `0c9dd724d_logo.png` reads "SOLAR Gullfping". It is kept as-is because content must stay the same; flagging it in case it should be fixed.
 4. **Base44 analytics** stop working after the switch. Add a new analytics tool only if wanted.
 
