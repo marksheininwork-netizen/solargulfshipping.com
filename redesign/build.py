@@ -26,7 +26,7 @@ kit.CONFIG.update({
     "footer_about": "Smart shipping solutions connecting the Gulf to the world.",
     "footer_cols": [("Company", [("Our Services", "/#services"), ("Why Choose Us", "/#why"), ("Our Presence", "/#presence"), ("Industries", "/#industries")])],
     "footer_note": "Fax: +971 4 320 7233",
-    "home_title": "Solar Gulf Shipping D.M.C.C. | Smart Shipping Solutions",
+    "home_title": "Solar Gulf Shipping", "title_name": "Solar Gulf Shipping",
     "og_image": "og-image.png",
     "theme_css": """:root{--ink:#0b2433;--ink-2:#12344a;--ink-3:#1d4a63;--paper:#f4f1ea;--paper-2:#ebe5d8;--line:#ddd4c3;
 --accent:#ef8a1f;--accent-ink:#a95a0b;--accent-soft:#fde9d2;--accent-light:#ffc27a;--sea:#1b7f8c;--glow:rgba(239,138,31,.3)}

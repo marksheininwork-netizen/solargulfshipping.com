@@ -226,7 +226,7 @@ def footer():
 
 def page(route, title, desc, body, active=None, keywords="", featured=False, og_image=None, aliases=()):
     c = CONFIG
-    full = c["home_title"] if not route else f'{title} | {c["name"]}'
+    full = c["home_title"] if not route else f'{title} | {c.get("title_name") or c["name"]}'
     canonical = c["domain"] + "/" + route
     ogi = og_image or c["og_image"]
     doc = f'''<!DOCTYPE html>
