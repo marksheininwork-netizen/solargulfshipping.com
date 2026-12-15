@@ -155,4 +155,38 @@ for name in ("site.css", "site.js"):
     shutil.copy(Path(__file__).parent / "src" / name, out / "assets" / name)
 print("built", len(doc), "bytes")
 
-# Add an on-page quote form without changing the original brand content.
+# Route the hero quote action to the new form and preserve it in future builds.
+for link in page.find_all("a", href="mailto:client.broker@solar-group.com"):
+    if link.get_text(" ", strip=True) == "Get a Quote":
+        link["href"] = "#quote"
+        break
+
+quote_section = BeautifulSoup("""
+<section class="relative py-24 bg-[#FAFBFC] overflow-hidden" id="quote">
+  <div class="max-w-4xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <span class="inline-block text-[#B8924A] font-medium tracking-[0.2em] text-sm uppercase mb-4">Request a Quote</span>
+      <h2 class="text-4xl md:text-5xl font-light text-[#0A1628] mb-4">Tell Us About Your Shipment</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto">Share a few details and your email app will open a prepared quote request addressed to our team.</p>
+    </div>
+    <form class="grid sm:grid-cols-2 gap-5 bg-white rounded-3xl p-6 md:p-10 shadow-xl" id="quote-form">
+      <label class="block text-sm font-medium text-[#0A1628]">Name <span aria-hidden="true">*</span><input class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3" name="name" autocomplete="name" required></label>
+      <label class="block text-sm font-medium text-[#0A1628]">Business email <span aria-hidden="true">*</span><input class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3" type="email" name="email" autocomplete="email" required></label>
+      <label class="block text-sm font-medium text-[#0A1628]">Phone<input class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3" type="tel" name="phone" autocomplete="tel"></label>
+      <label class="block text-sm font-medium text-[#0A1628]">Service needed<select class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3" name="service"><option>Ocean Freight (FCL &amp; LCL)</option><option>Air Freight</option><option>Multimodal Transportation</option><option>Project &amp; Special Cargo</option><option>Warehousing &amp; Distribution</option><option>Customs Clearance</option><option>Other</option></select></label>
+      <label class="block sm:col-span-2 text-sm font-medium text-[#0A1628]">Shipment details <span aria-hidden="true">*</span><textarea class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3" name="details" rows="5" placeholder="Cargo, origin, destination, timing, and any other helpful details" required></textarea></label>
+      <div class="sm:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <button class="px-8 py-4 bg-gradient-to-r from-[#D4A853] to-[#B8924A] text-[#0A1628] font-semibold rounded-full hover:shadow-xl transition-all" type="submit">Prepare Quote Request</button>
+        <p class="text-gray-500 text-sm">Your message stays in your email app until you send it. Or email <a class="underline" href="mailto:client.broker@solar-group.com">client.broker@solar-group.com</a>.</p>
+      </div>
+      <p aria-live="polite" class="sm:col-span-2 text-sm text-gray-600" id="quote-form-status"></p>
+    </form>
+  </div>
+</section>
+""", "html.parser").section
+footer = page.find("footer")
+if footer:
+    footer.insert_before(quote_section)
+else:
+    page.append(quote_section)
+
