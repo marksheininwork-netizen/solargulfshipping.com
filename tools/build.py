@@ -154,3 +154,5 @@ shutil.copy(css_src, out / "assets" / "index-EaqlKM__.css")
 for name in ("site.css", "site.js"):
     shutil.copy(Path(__file__).parent / "src" / name, out / "assets" / name)
 print("built", len(doc), "bytes")
+
+# Add an on-page quote form without changing the original brand content.
