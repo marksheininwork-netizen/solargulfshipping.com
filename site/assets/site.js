@@ -34,4 +34,25 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
     });
   });
+  var quoteForm = document.getElementById('quote-form');
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!quoteForm.reportValidity()) return;
+      var data = new FormData(quoteForm);
+      var subject = 'Shipping quote request - ' + data.get('service');
+      var body = [
+        'Name: ' + data.get('name'),
+        'Business email: ' + data.get('email'),
+        'Phone: ' + (data.get('phone') || 'Not provided'),
+        'Service: ' + data.get('service'),
+        '',
+        'Shipment details:',
+        data.get('details')
+      ].join('\\n');
+      var status = document.getElementById('quote-form-status');
+      status.textContent = 'Your email app should open with the request ready to send. The message will not be sent until you send it.';
+      window.location.href = 'mailto:client.broker@solar-group.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  }
 })();
