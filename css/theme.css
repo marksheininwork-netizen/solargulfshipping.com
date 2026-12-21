@@ -6,3 +6,9 @@
 .site-footer .brand img.logo{height:3rem}
 .logo-feature img{object-fit:contain}
 @media (max-width:42rem){.brand img.logo{height:2.55rem;max-width:3.5rem}}
+
+/* The original logo includes its own wordmark; keep the home link's aria-label. */
+.brand:has(>img.logo)>span{display:none}
+.site-header .brand img.logo,.drawer-top .brand img.logo{width:auto;height:4.0625rem;max-width:5rem;object-fit:contain;object-position:center}
+.site-footer .brand img.logo{width:auto;height:3.375rem;max-width:4.5rem;object-fit:contain;object-position:center}
+@media (max-width:42rem){.site-header .brand img.logo,.drawer-top .brand img.logo{height:3.375rem;max-width:4.5rem}}
