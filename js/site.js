@@ -160,3 +160,79 @@
   // ---------------------------------------------------------------- footer year
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
+
+/* Site-specific first-visit terms acknowledgement (hosted copy only). 2026-12-22-v1 */
+(function () {
+  "use strict";
+  const site = "solargulfshipping.com";
+  const company = "Solar Gulf Shipping D.M.C.C.";
+  const base = "/" + site;
+  if (document.documentElement.getAttribute("data-base") !== base || (location.pathname !== base && !location.pathname.startsWith(base + "/"))) return;
+  const version = "2026-12-22-v1";
+  const key = "ww-site-terms:" + site;
+  let accepted = false;
+  function readAcceptance() { try { return localStorage.getItem(key) === version; } catch { return false; } }
+  function storeAcceptance() { accepted = true; try { localStorage.setItem(key, version); } catch {} }
+  const makeLink = (label, target) => {
+    const a = document.createElement("a");
+    a.textContent = label;
+    a.href = target;
+    return a;
+  };
+  const footer = document.querySelector(".foot-bottom") || document.querySelector("footer");
+  if (footer && !footer.querySelector(".ww-legal-links")) {
+    const legal = document.createElement("nav");
+    legal.className = "ww-legal-links";
+    legal.setAttribute("aria-label", "Site policies");
+    legal.append(makeLink("Terms of use", base + "/terms.html"), makeLink("Privacy notice", base + "/privacy.html"));
+    footer.append(legal);
+  }
+  const style = document.createElement("style");
+  style.textContent = "#ww-terms-gate{border:1px solid #cbd5e1;border-radius:18px;padding:clamp(20px,4vw,34px);color:#172033;background:#fff;box-shadow:0 20px 70px #0b122940;width:min(90vw,520px);max-width:520px;max-height:85vh;overflow:auto;line-height:1.55;box-sizing:border-box}#ww-terms-gate::backdrop{background:#0b1229a6;backdrop-filter:blur(4px)}#ww-terms-gate h2{font-size:clamp(22px,5vw,28px);margin:0 0 10px;color:#172033;line-height:1.2}#ww-terms-gate p{margin:0 0 12px;color:#334155}#ww-terms-gate a{color:#0e426f;text-decoration:underline;text-underline-offset:3px}#ww-terms-gate .ww-terms-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}#ww-terms-gate button{border:0;border-radius:10px;background:#173d61;color:white;font:inherit;font-weight:600;padding:12px 20px;min-height:44px;cursor:pointer}#ww-terms-gate a:focus-visible,#ww-terms-gate button:focus-visible{outline:3px solid #c1732b;outline-offset:3px}.ww-legal-links{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem}.ww-legal-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}";
+  document.head.append(style);
+  if (readAcceptance()) return;
+  const dialog = document.createElement("dialog");
+  dialog.id = "ww-terms-gate";
+  dialog.setAttribute("aria-labelledby","ww-terms-title");
+  dialog.setAttribute("aria-describedby","ww-terms-summary");
+  const title = document.createElement("h2");
+  title.id = "ww-terms-title";
+  title.textContent = company + " — Website terms";
+  const summary = document.createElement("p");
+  summary.id = "ww-terms-summary";
+  summary.textContent = "You are viewing a hosted website copy maintained by Wholewren. Please review the terms of use and privacy notice before continuing.";
+  const notice = document.createElement("p");
+  notice.append("Read the ",makeLink("Terms of use",base+"/terms.html"), " and ",makeLink("Privacy notice",base+"/privacy.html"), ".");
+  const details = document.createElement("p");
+  details.textContent = "Continuing accepts the website terms and acknowledges the privacy notice. It does not authorize marketing or unrelated data use.";
+  const buttons = document.createElement("div");
+  buttons.className = "ww-terms-actions";
+  const proceed = document.createElement("button");
+  proceed.type = "button";
+  proceed.textContent = "Accept and continue";
+  const leave = makeLink("Decline and visit original site", "https://" + site + "/");
+  buttons.append(proceed,leave);
+  dialog.append(title,summary,notice,details,buttons);
+  document.body.append(dialog);
+  dialog.addEventListener("cancel",event=>event.preventDefault());
+  document.addEventListener("submit",event=>{
+    if (!accepted && !readAcceptance()) { event.preventDefault(); event.stopImmediatePropagation(); }
+  },true);
+  let fallback = [];
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else {
+    dialog.setAttribute("open","");
+    dialog.setAttribute("role","dialog");
+    dialog.setAttribute("aria-modal","true");
+    Object.assign(dialog.style,{position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",zIndex:"999999"});
+    fallback = Array.from(document.body.children).filter(el=>el!==dialog && !el.inert);
+    fallback.forEach(el=>el.inert=true);
+  }
+  proceed.focus();
+  proceed.addEventListener("click",()=>{
+    storeAcceptance();
+    if (typeof dialog.close === "function" && dialog.open) dialog.close();
+    fallback.forEach(el=>el.inert=false);
+    dialog.remove();
+  });
+})();
