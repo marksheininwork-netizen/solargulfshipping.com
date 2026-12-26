@@ -477,3 +477,6 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 .dark .meta-list li { border-color: var(--line-dark); }
 .dark .meta-list li span:first-child { color: var(--muted-dark); }
 .dark .meta-list li span:last-child, .dark .meta-list a { color: #fff; }
+
+/* Footer decorative wordmark: keep the complete text visible at every width. */
+.foot-big{font-size:clamp(.95rem,5.25vw,4.75rem);font-stretch:100%;line-height:1.15;letter-spacing:-.03em;white-space:normal;overflow:visible;overflow-wrap:anywhere;max-width:100%;text-align:center;margin:2.5rem auto 3rem}
